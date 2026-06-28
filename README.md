@@ -1,6 +1,6 @@
-# TodoFirebase App 📝
+# CatatanKu (NotesFirebase) App 📝
 
-Aplikasi Android To-Do List interaktif yang dibangun menggunakan **Kotlin** dan **Jetpack Compose**, terintegrasi dengan **Firebase Authentication** dan **Firebase Realtime Database**.
+Aplikasi Android Catatan (Notes) interaktif yang dibangun menggunakan **Kotlin** dan **Jetpack Compose**, terintegrasi dengan **Firebase Authentication** dan **Firebase Realtime Database**.
 
 ---
 
@@ -12,16 +12,15 @@ Aplikasi Android To-Do List interaktif yang dibangun menggunakan **Kotlin** dan 
 ---
 
 ## ✨ Fitur Utama
-1. **Autentikasi Pengguna**: Register dan Login menggunakan Firebase Authentication. Masing-masing pengguna memiliki data tugasnya sendiri dengan aman.
+1. **Autentikasi Pengguna**: Register dan Login menggunakan Firebase Authentication. Masing-masing pengguna memiliki data catatan pribadinya sendiri dengan aman.
 2. **Operasi CRUD Realtime**:
-   - Tambah tugas baru (Judul, Deskripsi, Prioritas, dan Tenggat Waktu).
-   - Menampilkan daftar tugas secara instan.
-   - Mengedit detail tugas.
-   - Menghapus tugas dengan gestur *Swipe to Dismiss* (Geser untuk hapus).
-   - Menandai tugas telah selesai (*Checklist*).
-3. **Navigasi Dinamis**: Berpindah antar halaman (Splash, Login, Home, Add/Edit, dan Detail) menggunakan Compose Navigation.
-4. **Desain Modern**: Antarmuka berbasis *Dark Glassmorphism* yang elegan dan responsif.
-5. **Notifikasi Pengingat (Alarm)**: Pengingat tugas lokal menggunakan `AlarmManager` yang otomatis berbunyi **1 jam sebelum tenggat waktu** (*Due Date*) yang telah ditentukan. Mendukung Android 13/14+ (`USE_EXACT_ALARM`).
+   - Tambah catatan baru (Judul dan Isi Catatan).
+   - Menampilkan daftar catatan secara instan dan mengurutkannya dari yang terbaru.
+   - Mengedit isi catatan kapan saja.
+   - Menghapus catatan dengan gestur *Swipe to Dismiss* (Geser untuk hapus).
+3. **Pencarian Cepat**: Fitur *Search Bar* untuk mencari catatan berdasarkan judul atau isi.
+4. **Navigasi Dinamis**: Berpindah antar halaman (Splash, Login, Home, Add/Edit, dan Detail) menggunakan Compose Navigation.
+5. **Desain Modern**: Antarmuka berbasis *Dark Glassmorphism* yang elegan, bersih, dan responsif. Memudahkan fokus pada bacaan.
 6. **Dukungan Luring (*Offline-First*)**: Firebase akan menyimpan perubahan secara lokal bila internet terputus dan melakukan sinkronisasi otomatis ke *server* saat kembali *online*.
 
 ---
@@ -43,41 +42,30 @@ Aplikasi Android To-Do List interaktif yang dibangun menggunakan **Kotlin** dan 
 #### 1. Uji Registrasi & Login
 - Saat aplikasi terbuka (setelah SplashScreen), layar Login akan muncul.
 - Klik teks **"Belum punya akun? Daftar di sini"**.
-- Masukkan Nama Depan, Nama Belakang, Email, Password, dan Konfirmasi Password.
-- Klik **"Daftar"**. Jika berhasil, aplikasi akan memberi peringatan berhasil dan mengarahkan Anda kembali ke halaman Login.
+- Masukkan Nama, Email, dan Password.
+- Klik **"Daftar"**.
 - Masukkan Email dan Password yang baru didaftarkan, lalu klik **"Login"**.
 
 #### 2. Uji Tampilan Utama (Home Screen) & Pencarian
-- Anda akan melihat halaman "Home" dengan nama Anda tertulis di atas.
-- Klik tombol **"+" (Floating Action Button)** di sudut kanan bawah untuk membuat tugas baru.
+- Anda akan melihat halaman "Home" dengan teks sambutan di atas.
+- Ketik kata kunci pada **Search Bar** untuk menguji apakah daftar catatan otomatis tersaring dengan benar.
+- Klik tombol **"+" (Floating Action Button)** di sudut kanan bawah untuk membuat catatan baru.
 
-#### 3. Uji Pembuatan Tugas (Create) & Notifikasi Alarm
-- Di halaman "Tambah Tugas", isi **Judul** dan **Deskripsi**.
-- Pilih **Prioritas** (Low, Medium, High).
-- Klik tombol **Tenggat Waktu** (TimePicker).
-  - Pilih tanggal hari ini.
-  - Atur jam menjadi **tepat 1 jam dan 2 menit** dari waktu sekarang. (Karena alarm diset berbunyi 1 jam *sebelum* tenggat waktu, maka Anda hanya perlu menunggu selama 2 menit).
-- Klik **"Simpan Tugas"**.
-- Tutup aplikasi atau kembalikan HP ke layar utama (*Home*). 
-- Tunggu sekitar 2 menit, **Notifikasi Alarm** akan muncul bertuliskan "Tenggang Waktu Hampir Tiba!".
+#### 3. Uji Pembuatan Catatan (Create)
+- Di halaman "Buat Catatan", isi **Judul Catatan** dan **Isi Catatan**. Area teks cukup luas untuk paragraf yang panjang.
+- Klik **"Simpan Catatan"**.
+- Catatan Anda akan langsung muncul di halaman utama paling atas (diurutkan berdasarkan waktu terbaru).
 
-#### 4. Uji Fitur Baca (Read) & Detail Tugas
+#### 4. Uji Fitur Baca (Read) & Detail Catatan
 - Kembali ke halaman utama aplikasi.
-- Klik/Sentuh pada salah satu area kartu tugas Anda (bukan pada kotak centang/checkbox).
-- Layar akan berpindah dengan mulus ke **Detail Tugas** yang menampilkan seluruh informasi tugas secara lengkap.
-- Klik ikon "Kembali" (panah kiri) di atas.
+- Klik/Sentuh pada salah satu area kartu catatan Anda.
+- Layar akan berpindah dengan mulus ke **Detail Catatan** yang menampilkan seluruh isi paragraf Anda dengan ukuran font yang nyaman dibaca.
+- Di halaman detail, Anda bisa mengklik tombol pensil (FAB) untuk masuk ke mode edit, atau kembali dengan panah kiri atas.
 
-#### 5. Uji Fitur *Update* (Edit) & *Checklist*
-- Centang kotak di sebelah kiri judul tugas pada kartu. Judul akan seketika tercoret (*Strikethrough*) yang menandakan tugas tersebut sudah selesai.
-- Klik kartu untuk masuk ke layar Detail.
-- Di sudut kanan bawah layar Detail, tekan tombol pensil (Edit).
-- Ubah deskripsi atau prioritas tugas Anda, lalu tekan Simpan.
-- Perubahan akan langsung terlihat pada layar Home.
-
-#### 6. Uji Fitur Hapus (Delete)
-- Di layar Home, geser (*Swipe*) kartu tugas Anda dari **kiri ke kanan** atau **kanan ke kiri**.
+#### 5. Uji Fitur Hapus (Delete)
+- Di layar Home, geser (*Swipe*) kartu catatan Anda dari **kiri ke kanan** atau **kanan ke kiri**.
 - Latar belakang berwarna merah dengan ikon Tempat Sampah akan muncul.
-- Lepaskan jari Anda, dan tugas tersebut akan terhapus. (Atau Anda juga bisa menekan ikon tempat sampah di dalam kartu).
+- Lepaskan jari Anda, dan catatan tersebut akan terhapus seketika.
 
 ---
 

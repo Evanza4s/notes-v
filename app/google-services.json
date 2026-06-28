@@ -1,15 +1,16 @@
 {
   "project_info": {
     "project_number": "141098299337",
+    "firebase_url": "https://to-do-apps-fba29-default-rtdb.asia-southeast1.firebasedatabase.app",
     "project_id": "to-do-apps-fba29",
     "storage_bucket": "to-do-apps-fba29.firebasestorage.app"
   },
   "client": [
     {
       "client_info": {
-        "mobilesdk_app_id": "1:141098299337:android:85ba11b451aeeb191f8218",
+        "mobilesdk_app_id": "1:141098299337:android:0708154505eaeafa1f8218",
         "android_client_info": {
-          "package_name": "com.example.todo_firebease"
+          "package_name": "com.example.note_firebase"
         }
       },
       "oauth_client": [],

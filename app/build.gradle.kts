@@ -6,11 +6,11 @@ plugins {
 }
 
 android {
-    namespace = "com.example.todo_firebease"
+    namespace = "com.example.note_firebase"
     compileSdk = 36
 
     defaultConfig {
-        applicationId = "com.example.todo_firebease"
+        applicationId = "com.example.note_firebase"
         minSdk = 24
         targetSdk = 35
         versionCode = 1
