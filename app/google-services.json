@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "141098299337",
+    "project_id": "to-do-apps-fba29",
+    "storage_bucket": "to-do-apps-fba29.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:141098299337:android:85ba11b451aeeb191f8218",
+        "android_client_info": {
+          "package_name": "com.example.todo_firebease"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyCYD4cwa6Azlak2ht39Me8-VAhhb28ewg0"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
